@@ -4,7 +4,7 @@ A React Native mobile app for building AI-powered vision boards, tracking goals,
 
 ## Features
 
-- **AI Vision Boards** — Generate images with DALL-E 3 or Pollinations.ai (free, no key required) and arrange them in a customizable grid
+- **AI Vision Boards** — Generate images with FLUX.1-schnell via HuggingFace Inference API and arrange them in a customizable grid
 - **Goal Trackers** — Financial targets, checklists, and notes linked directly to board slots
 - **Balance Wheel** — Radar chart visualizing progress across life categories
 - **Weekly Activity** — 7-day activity overview
@@ -22,7 +22,7 @@ A React Native mobile app for building AI-powered vision boards, tracking goals,
 | Navigation | Expo Router v6 (file-based) |
 | Backend | Supabase (PostgreSQL + Auth + Storage) |
 | Local DB | expo-sqlite (offline-first) |
-| AI Images | Pollinations.ai (Flux) / DALL-E 3 fallback |
+| AI Images | HuggingFace Inference API — FLUX.1-schnell (black-forest-labs) |
 | AI Features | Google Gemini (via `@google/genai`) |
 | Animations | react-native-reanimated v4 |
 | Bottom Sheet | @gorhom/bottom-sheet v5 |
@@ -57,7 +57,7 @@ cp .env.example .env
 ```env
 EXPO_PUBLIC_SUPABASE_URL=your_supabase_project_url
 EXPO_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-EXPO_PUBLIC_OPENAI_API_KEY=your_openai_key   # optional — Pollinations.ai is used by default
+EXPO_PUBLIC_HF_TOKEN=your_huggingface_token  # required for AI image generation
 EXPO_PUBLIC_AISTUDIO_API_KEY=your_gemini_key # optional
 ```
 
@@ -98,7 +98,7 @@ app/
   board/[id].tsx       # Board detail (slides over tabs)
 
 components/
-  AIModal.tsx          # Image generation modal (Pollinations / DALL-E 3)
+  AIModal.tsx          # Image generation modal (HuggingFace FLUX.1-schnell, 2 variants)
   BalanceWheel.tsx     # Radar chart (pure RN, trig-based)
   SlotBottomSheet.tsx  # Slot interaction sheet (gorhom)
   TrackerCard.tsx      # Financial / checklist / notes tracker
@@ -127,7 +127,7 @@ constants/
 
 - **Offline-first**: SQLite is the source of truth on device; Supabase syncs in background without blocking the UI
 - **Optimistic updates**: mutations update local state immediately before hitting the server
-- **Free AI images by default**: Pollinations.ai (Flux model) requires no API key; DALL-E 3 is an opt-in fallback
+- **AI image generation**: HuggingFace Inference API with FLUX.1-schnell model — generates 2 variants per prompt, saved locally via expo-file-system; requires `EXPO_PUBLIC_HF_TOKEN`
 - **Typed routes**: `experiments.typedRoutes: true` — use `router.push('/board/id' as Href)` for new routes not yet in the generated union
 
 ## License
