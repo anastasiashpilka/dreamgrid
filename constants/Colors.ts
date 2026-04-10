@@ -1,19 +1,24 @@
-const tintColorLight = '#2f95dc';
-const tintColorDark = '#fff';
+// Legacy Colors – kept for backward compatibility with Expo Router starter
+// Use constants/Theme.ts for all new DreamGrid theming
+
+import { Palette } from './Theme';
+
+const tintColorLight = Palette.emerald700;
+const tintColorDark = Palette.emerald400;
 
 export default {
   light: {
-    text: '#000',
-    background: '#fff',
+    text: Palette.lightText,
+    background: Palette.lightBg,
     tint: tintColorLight,
-    tabIconDefault: '#ccc',
+    tabIconDefault: '#9CA3AF',
     tabIconSelected: tintColorLight,
   },
   dark: {
-    text: '#fff',
-    background: '#000',
+    text: Palette.textPrimary,
+    background: Palette.bgDeep,
     tint: tintColorDark,
-    tabIconDefault: '#ccc',
+    tabIconDefault: Palette.textMuted,
     tabIconSelected: tintColorDark,
   },
 };
