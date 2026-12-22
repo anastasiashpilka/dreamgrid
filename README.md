@@ -41,7 +41,7 @@ A React Native mobile app for building AI-powered vision boards, tracking goals,
 ### Installation
 
 ```bash
-git clone https://github.com/anny12sstr/dreamgrid.git
+git clone https://github.com/anastasiashpilka/dreamgrid.git
 cd dreamgrid
 npm install
 ```
